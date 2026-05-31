@@ -1,0 +1,24 @@
+name: Feature or content request
+description: Suggest an improvement to the workflow, recipes, or validators
+title: "[feat]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's missing or could be better?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source grounding
+      description: Cite the gh/git/Hermes API behavior that supports the change, if applicable.
+    validations:
+      required: false

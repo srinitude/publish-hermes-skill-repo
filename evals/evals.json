@@ -1,0 +1,36 @@
+{
+  "skill": "publish-hermes-skill-repo",
+  "trigger_cases": [
+    {"prompt": "Publish this skill to GitHub as an open-source repo", "should_trigger": true},
+    {"prompt": "Make a skill repo with CI and branch protection", "should_trigger": true},
+    {"prompt": "Add branch protection requiring CI to my skill repo", "should_trigger": true},
+    {"prompt": "Version this Hermes skill at 0.1.0 and cut a release", "should_trigger": true},
+    {"prompt": "Reinstall the skill from GitHub with hub provenance", "should_trigger": true},
+    {"prompt": "Turn this local skill into an Apache-2.0 GitHub repo", "should_trigger": true}
+  ],
+  "anti_trigger_cases": [
+    {"prompt": "Write the content of a new deterministic skill", "should_trigger": false, "reason": "building-deterministic-skills"},
+    {"prompt": "Install a third-party skill from skills.sh", "should_trigger": false, "reason": "hermes-skill-operations"},
+    {"prompt": "Create a generic GitHub repo for a TypeScript package", "should_trigger": false, "reason": "github-repo-management"},
+    {"prompt": "Fix a typo in my README", "should_trigger": false, "reason": "ordinary editing"}
+  ],
+  "functional_cases": [
+    {
+      "name": "workflow-coverage-passes",
+      "command": "python3 scripts/check-workflow-coverage.py",
+      "expect_exit": 0,
+      "expect_contains": "PASS_WORKFLOWCOVERAGE"
+    },
+    {
+      "name": "reinstall-script-self-test",
+      "command": "python3 assets/reinstall-from-github.py --self-test",
+      "expect_exit": 0,
+      "expect_contains": "reinstall-from-github"
+    },
+    {
+      "name": "branch-protection-json-valid",
+      "command": "python3 -c \"import json; d=json.load(open('assets/branch-protection.json')); assert d['required_status_checks']['strict'] is True\"",
+      "expect_exit": 0
+    }
+  ]
+}
